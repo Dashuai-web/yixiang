@@ -29,8 +29,12 @@
     var p = (document.getElementById('pwd').value || '').trim();
     if (u === 'JN-0837' && p === 'qinan1103') {
       try {
-        var s = JSON.parse(localStorage.getItem('yixiang_state_v1') || '{}');
-        s.login = true; s.officer = u;
+        var s = JSON.parse(localStorage.getItem('yixiang_state_v1') || '{}') || {};
+        s.login = true;
+        s.officer = u;
+        s.clues = Array.isArray(s.clues) ? s.clues : [];
+        s.marks = Array.isArray(s.marks) ? s.marks : [];
+        s.queries = typeof s.queries === 'number' ? s.queries : 0;
         localStorage.setItem('yixiang_state_v1', JSON.stringify(s));
       } catch (e) {}
       location.href = 'dashboard.html';

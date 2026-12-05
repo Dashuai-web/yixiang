@@ -25,11 +25,19 @@ var App = (function () {
   var S = null;
 
   function load() {
+    var def = { login: false, officer: "JN-0837", clues: [], marks: [], queries: 0 };
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return { login: false, officer: "JN-0837", clues: [], marks: [], queries: 0 };
+      if (!raw) return def;
+      var o = JSON.parse(raw) || {};
+      return {
+        login: !!o.login,
+        officer: o.officer || "JN-0837",
+        clues: Array.isArray(o.clues) ? o.clues : [],
+        marks: Array.isArray(o.marks) ? o.marks : [],
+        queries: typeof o.queries === "number" ? o.queries : 0
+      };
+    } catch (e) { return def; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function init() { if (!S) S = load(); }

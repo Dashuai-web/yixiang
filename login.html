@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 警务内网</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="center">
+  <div class="loginbox">
+    <h1>警 务 内 网</h1>
+    <div class="unit">江安市 · 青川县公安局　<span class="ver">v3.2.1</span></div>
+
+    <label>警员编号</label>
+    <input id="uid" autocomplete="off" placeholder="JN-0000">
+    <label>密码</label>
+    <input id="pwd" type="password" autocomplete="off" placeholder="初始密码">
+    <button class="btn" id="go">登 录</button>
+    <div class="err" id="err"></div>
+
+    <div class="foot">本次登录与查询行为将被记录</div>
+  </div>
+</div>
+
+<script>
+  function login() {
+    var u = (document.getElementById('uid').value || '').trim().toUpperCase();
+    var p = (document.getElementById('pwd').value || '').trim();
+    if (u === 'JN-0837' && p === 'qinan1103') {
+      try {
+        var s = JSON.parse(localStorage.getItem('yixiang_state_v1') || '{}');
+        s.login = true; s.officer = u;
+        localStorage.setItem('yixiang_state_v1', JSON.stringify(s));
+      } catch (e) {}
+      location.href = 'dashboard.html';
+    } else {
+      document.getElementById('err').textContent = '账号或密码错误。';
+    }
+  }
+  document.getElementById('go').addEventListener('click', login);
+  document.getElementById('pwd').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  document.getElementById('uid').focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>已退出 · 警务内网</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="center">
+  <div class="loginbox">
+    <h1>会 话 已 结 束</h1>
+    <div class="unit">本次查询记录已归档</div>
+    <p class="note">你的查询计数与线索进度已清除。</p>
+    <div class="actions">
+      <a class="btn" href="login.html">重新登录</a>
+      <a class="btn ghost" href="index.html">返回开场</a>
+    </div>
+    <div class="foot">警务内网 · 退出后请关闭浏览器</div>
+  </div>
+</div>
+<script>
+  try { localStorage.removeItem('yixiang_state_v1'); } catch (e) {}
+</script>
+</body>
+</html>
